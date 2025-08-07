@@ -10,7 +10,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.trishiraj.composesample.ui.component.NavigationBar
 import com.trishiraj.composesample.ui.component.SampleTopAppBar
+import com.trishiraj.composesample.ui.component.ScaffoldSample
 import com.trishiraj.composesample.ui.theme.ComposeSampleTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,17 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ComposeSampleTheme {
-                Scaffold(
-                    topBar = {
-                        SampleTopAppBar()
-                    },
-                    bottomBar = {
-
-                    },
-                    content = {
-                        Text(text = "Hello World!", modifier = Modifier.padding(it))
-                    }
-                )
+                ScaffoldSample()
             }
         }
     }

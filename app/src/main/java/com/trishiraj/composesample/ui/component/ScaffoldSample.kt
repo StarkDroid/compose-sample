@@ -1,5 +1,7 @@
 package com.trishiraj.composesample.ui.component
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -12,6 +14,7 @@ import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.Icon
 import androidx.compose.ui.Modifier
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -23,19 +26,22 @@ fun ScaffoldSample() {
         },
         bottomBar = {
             BottomAppBar {
-                Text("Bottom Bar Content")
+                NavigationBar()
             }
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { /* TODO: Handle FAB click */ }) {
-                androidx.compose.material3.Icon(Icons.Filled.Add, contentDescription = "Add")
+            FloatingActionButton(onClick = { }) {
+                Icon(Icons.Filled.Add, contentDescription = "Add")
             }
         }
     ) { innerPadding ->
-        Text(
-            text = "Body content for the Scaffold",
-            modifier = Modifier.padding(innerPadding)
-        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+         // The main content goes here
+        }
     }
 }
 
